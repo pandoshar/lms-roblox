@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ lesson.title }}{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'course_detail' lesson.module.course.id %}">&larr; К курсу «{{ lesson.module.course.title }}»</a></p>
+<small>Модуль {{ lesson.module.order }}. {{ lesson.module.title }}</small>
+<h1>{{ lesson.title }}</h1>
+<div style="white-space: pre-wrap;">{{ lesson.content }}</div>
+<form method="post" action="{% url 'toggle_lesson_complete' lesson.id %}">
+  {% csrf_token %}
+  {% if is_completed %}
+    <button type="submit" class="secondary">✅ Пройдено — отменить</button>
+  {% else %}
+    <button type="submit">Отметить как пройденный</button>
+  {% endif %}
+</form>
+{% endblock %}

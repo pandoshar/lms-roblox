@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Курсы{% endblock %}
+
+{% block content %}
+<h1>Курсы</h1>
+{% for course in courses %}
+  <article>
+    <h3><a href="{% url 'course_detail' course.id %}">{{ course.title }}</a></h3>
+    <p>{{ course.description }}</p>
+    <small>Модулей: {{ course.modules.count }}</small>
+  </article>
+{% empty %}
+  <p>Курсов пока нет. Добавьте курс в админке.</p>
+{% endfor %}
+{% endblock %}

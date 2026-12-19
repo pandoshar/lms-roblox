@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 
@@ -67,3 +68,18 @@ class Choice(models.Model):
 
     def __str__(self):
         return self.text
+
+
+class LessonProgress(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='lesson_progress')
+    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name='progress')
+    completed_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name_plural = 'lesson progress'
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'lesson'], name='unique_progress_per_user_lesson')
+        ]
+
+    def __str__(self):
+        return f'{self.user} — {self.lesson}'
