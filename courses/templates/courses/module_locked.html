@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}Модуль закрыт{% endblock %}
+
+{% block content %}
+<article>
+  <h1>🔒 Модуль закрыт</h1>
+  <p>Модуль «{{ module.title }}» откроется, когда вы сдадите тест предыдущего модуля.</p>
+  <a href="{% url 'course_detail' module.course.id %}" role="button">К курсу</a>
+</article>
+{% endblock %}

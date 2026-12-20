@@ -7,7 +7,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from .models import Course, Lesson, LessonProgress, Quiz, QuizAttempt
-from .services import grade_quiz
+from .services import grade_quiz, is_module_open
 
 
 @login_required
@@ -30,6 +30,10 @@ def register(request):
     return render(request, 'registration/register.html', {'form': form})
 
 
+def module_locked(request, module):
+    return render(request, 'courses/module_locked.html', {'module': module}, status=403)
+
+
 @login_required
 def course_detail(request, course_id):
     course = get_object_or_404(Course, id=course_id)
@@ -50,6 +54,7 @@ def course_detail(request, course_id):
     for module in modules:
         quiz = getattr(module, 'quiz', None)
         module.best_score = best_scores.get(quiz.id) if quiz else None
+        module.is_open = is_module_open(request.user, module)
 
     return render(request, 'courses/course_detail.html', {
         'course': course,
@@ -60,7 +65,9 @@ def course_detail(request, course_id):
 
 @login_required
 def lesson_detail(request, lesson_id):
-    lesson = get_object_or_404(Lesson, id=lesson_id)
+    lesson = get_object_or_404(Lesson.objects.select_related('module__course'), id=lesson_id)
+    if not is_module_open(request.user, lesson.module):
+        return module_locked(request, lesson.module)
     is_completed = LessonProgress.objects.filter(user=request.user, lesson=lesson).exists()
     return render(request, 'courses/lesson_detail.html', {
         'lesson': lesson,
@@ -71,7 +78,9 @@ def lesson_detail(request, lesson_id):
 @login_required
 @require_POST
 def toggle_lesson_complete(request, lesson_id):
-    lesson = get_object_or_404(Lesson, id=lesson_id)
+    lesson = get_object_or_404(Lesson.objects.select_related('module__course'), id=lesson_id)
+    if not is_module_open(request.user, lesson.module):
+        return module_locked(request, lesson.module)
     progress, created = LessonProgress.objects.get_or_create(user=request.user, lesson=lesson)
     if not created:
         progress.delete()
@@ -81,6 +90,8 @@ def toggle_lesson_complete(request, lesson_id):
 @login_required
 def quiz_detail(request, quiz_id):
     quiz = get_object_or_404(Quiz.objects.select_related('module__course'), id=quiz_id)
+    if not is_module_open(request.user, quiz.module):
+        return module_locked(request, quiz.module)
     questions = quiz.questions.prefetch_related('choices')
 
     if request.method == 'POST':

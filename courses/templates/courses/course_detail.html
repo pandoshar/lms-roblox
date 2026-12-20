@@ -9,24 +9,36 @@
 
 {% for module in modules %}
   <article>
-    <h3>Модуль {{ module.order }}. {{ module.title }}</h3>
-    <ol>
-      {% for lesson in module.lessons.all %}
-        <li>
-          <a href="{% url 'lesson_detail' lesson.id %}">{{ lesson.title }}</a>
-          {% if lesson.id in completed_ids %}✅{% endif %}
-        </li>
-      {% empty %}
-        <li>Уроков пока нет.</li>
-      {% endfor %}
-    </ol>
-    {% if module.quiz %}
-      <p>
-        <a href="{% url 'quiz_detail' module.quiz.id %}" role="button" class="outline">📝 {{ module.quiz.title }}</a>
-        {% if module.best_score is not None %}
-          Лучший результат: {{ module.best_score }}%
-        {% endif %}
-      </p>
+    <h3>
+      {% if not module.is_open %}🔒 {% endif %}Модуль {{ module.order }}. {{ module.title }}
+    </h3>
+
+    {% if module.is_open %}
+      <ol>
+        {% for lesson in module.lessons.all %}
+          <li>
+            <a href="{% url 'lesson_detail' lesson.id %}">{{ lesson.title }}</a>
+            {% if lesson.id in completed_ids %}✅{% endif %}
+          </li>
+        {% empty %}
+          <li>Уроков пока нет.</li>
+        {% endfor %}
+      </ol>
+      {% if module.quiz %}
+        <p>
+          <a href="{% url 'quiz_detail' module.quiz.id %}" role="button" class="outline">📝 {{ module.quiz.title }}</a>
+          {% if module.best_score is not None %}
+            Лучший результат: {{ module.best_score }}%
+          {% endif %}
+        </p>
+      {% endif %}
+    {% else %}
+      <ol>
+        {% for lesson in module.lessons.all %}
+          <li>{{ lesson.title }}</li>
+        {% endfor %}
+      </ol>
+      <p><small>Откроется после сдачи теста предыдущего модуля.</small></p>
     {% endif %}
   </article>
 {% empty %}
