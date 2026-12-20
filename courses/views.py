@@ -2,10 +2,12 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import Group
+from django.db.models import Max
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
-from .models import Course, Lesson, LessonProgress
+from .models import Course, Lesson, LessonProgress, Quiz, QuizAttempt
+from .services import grade_quiz
 
 
 @login_required
@@ -31,12 +33,24 @@ def register(request):
 @login_required
 def course_detail(request, course_id):
     course = get_object_or_404(Course, id=course_id)
-    modules = course.modules.prefetch_related('lessons')
+    modules = list(course.modules.select_related('quiz').prefetch_related('lessons'))
+
     completed_ids = set(
         LessonProgress.objects
         .filter(user=request.user, lesson__module__course=course)
         .values_list('lesson_id', flat=True)
     )
+    best_scores = dict(
+        QuizAttempt.objects
+        .filter(user=request.user, quiz__module__course=course)
+        .values('quiz_id')
+        .annotate(best=Max('score'))
+        .values_list('quiz_id', 'best')
+    )
+    for module in modules:
+        quiz = getattr(module, 'quiz', None)
+        module.best_score = best_scores.get(quiz.id) if quiz else None
+
     return render(request, 'courses/course_detail.html', {
         'course': course,
         'modules': modules,
@@ -62,3 +76,40 @@ def toggle_lesson_complete(request, lesson_id):
     if not created:
         progress.delete()
     return redirect('lesson_detail', lesson_id=lesson.id)
+
+
+@login_required
+def quiz_detail(request, quiz_id):
+    quiz = get_object_or_404(Quiz.objects.select_related('module__course'), id=quiz_id)
+    questions = quiz.questions.prefetch_related('choices')
+
+    if request.method == 'POST':
+        answers = {}
+        for question in questions:
+            value = request.POST.get(f'question_{question.id}')
+            if value and value.isdigit():
+                answers[question.id] = int(value)
+
+        score = grade_quiz(quiz, answers)
+        attempt = QuizAttempt.objects.create(
+            user=request.user,
+            quiz=quiz,
+            score=score,
+            passed=score >= quiz.pass_score,
+        )
+        return redirect('quiz_result', attempt_id=attempt.id)
+
+    return render(request, 'courses/quiz_detail.html', {
+        'quiz': quiz,
+        'questions': questions,
+    })
+
+
+@login_required
+def quiz_result(request, attempt_id):
+    attempt = get_object_or_404(
+        QuizAttempt.objects.select_related('quiz__module__course'),
+        id=attempt_id,
+        user=request.user,
+    )
+    return render(request, 'courses/quiz_result.html', {'attempt': attempt})

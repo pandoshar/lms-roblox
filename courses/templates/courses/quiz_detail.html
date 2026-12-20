@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ quiz.title }}{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'course_detail' quiz.module.course.id %}">&larr; К курсу</a></p>
+<h1>{{ quiz.title }}</h1>
+<p>Чтобы сдать, нужно набрать не меньше {{ quiz.pass_score }}%.</p>
+
+<form method="post">
+  {% csrf_token %}
+  {% for question in questions %}
+    <fieldset>
+      <legend><strong>{{ forloop.counter }}. {{ question.text }}</strong></legend>
+      {% for choice in question.choices.all %}
+        <label>
+          <input type="radio" name="question_{{ question.id }}" value="{{ choice.id }}" required>
+          {{ choice.text }}
+        </label>
+      {% endfor %}
+    </fieldset>
+  {% empty %}
+    <p>В этом тесте пока нет вопросов.</p>
+  {% endfor %}
+  {% if questions %}
+    <button type="submit">Отправить ответы</button>
+  {% endif %}
+</form>
+{% endblock %}

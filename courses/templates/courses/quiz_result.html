@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Результат{% endblock %}
+
+{% block content %}
+<h1>{{ attempt.quiz.title }}</h1>
+<article>
+  <h2>{{ attempt.score }}%</h2>
+  {% if attempt.passed %}
+    <p>✅ Тест сдан! Можно переходить к следующему модулю.</p>
+  {% else %}
+    <p>❌ Не сдано. Нужно {{ attempt.quiz.pass_score }}%. Повторите уроки и попробуйте снова.</p>
+  {% endif %}
+</article>
+<p>
+  <a href="{% url 'quiz_detail' attempt.quiz.id %}" role="button" class="secondary">Пройти ещё раз</a>
+  <a href="{% url 'course_detail' attempt.quiz.module.course.id %}" role="button">К курсу</a>
+</p>
+{% endblock %}

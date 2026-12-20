@@ -20,6 +20,14 @@
         <li>Уроков пока нет.</li>
       {% endfor %}
     </ol>
+    {% if module.quiz %}
+      <p>
+        <a href="{% url 'quiz_detail' module.quiz.id %}" role="button" class="outline">📝 {{ module.quiz.title }}</a>
+        {% if module.best_score is not None %}
+          Лучший результат: {{ module.best_score }}%
+        {% endif %}
+      </p>
+    {% endif %}
   </article>
 {% empty %}
   <p>В этом курсе пока нет модулей.</p>

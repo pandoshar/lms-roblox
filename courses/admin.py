@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 # Register your models here.
-from .models import Choice, Course, CourseModule, Lesson, LessonProgress, Question, Quiz
+from .models import Choice, Course, CourseModule, Lesson, LessonProgress, Question, Quiz, QuizAttempt
 
 class CourseModuleInline(admin.TabularInline):
     model = CourseModule
@@ -57,3 +57,9 @@ class QuestionAdmin(admin.ModelAdmin):
 class LessonProgressAdmin(admin.ModelAdmin):
     list_display = ['user', 'lesson', 'completed_at']
     list_filter = ['lesson__module__course']
+
+
+@admin.register(QuizAttempt)
+class QuizAttemptAdmin(admin.ModelAdmin):
+    list_display = ['user', 'quiz', 'score', 'passed', 'created_at']
+    list_filter = ['quiz', 'passed']
