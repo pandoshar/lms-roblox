@@ -2,7 +2,7 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import Group
-from django.db.models import Max
+from django.db.models import Count, Max
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
@@ -124,3 +124,34 @@ def quiz_result(request, attempt_id):
         user=request.user,
     )
     return render(request, 'courses/quiz_result.html', {'attempt': attempt})
+
+
+@login_required
+def my_progress(request):
+    courses = Course.objects.annotate(total_lessons=Count('modules__lessons'))
+
+    done_by_course = dict(
+        LessonProgress.objects
+        .filter(user=request.user)
+        .values('lesson__module__course_id')
+        .annotate(done=Count('id'))
+        .values_list('lesson__module__course_id', 'done')
+    )
+
+    rows = []
+    for course in courses:
+        done = done_by_course.get(course.id, 0)
+        total = course.total_lessons
+        percent = round(done * 100 / total) if total else 0
+        rows.append({'course': course, 'done': done, 'total': total, 'percent': percent})
+
+    attempts = (
+        QuizAttempt.objects
+        .filter(user=request.user)
+        .select_related('quiz__module__course')[:10]
+    )
+
+    return render(request, 'courses/my_progress.html', {
+        'rows': rows,
+        'attempts': attempts,
+    })

@@ -68,3 +68,14 @@ class ModuleUnlockTests(CourseTestData):
         )
         response = self.client.get(reverse('lesson_detail', args=[self.lesson2.id]))
         self.assertEqual(response.status_code, 200)
+
+
+class MyProgressTests(CourseTestData):
+
+    def test_progress_counts_completed_lessons(self):
+        from .models import LessonProgress
+        LessonProgress.objects.create(user=self.user, lesson=self.lesson2)
+        self.client.login(username='student', password='pass12345')
+        response = self.client.get(reverse('my_progress'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Пройдено уроков: 1 из 1 (100%)')

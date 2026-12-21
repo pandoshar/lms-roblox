@@ -1,0 +1,362 @@
+[
+  {
+    "model": "courses.course",
+    "pk": 1001,
+    "fields": {
+      "title": "Создание игр в Roblox: с нуля",
+      "description": "Пошаговый курс для школьников 10–17 лет: от первой платформы в Roblox Studio до своей игры на языке Luau.",
+      "created_at": "2026-12-21T00:00:00Z"
+    }
+  },
+  {
+    "model": "courses.coursemodule",
+    "pk": 1001,
+    "fields": {
+      "course": 1001,
+      "title": "Знакомство с Roblox Studio",
+      "order": 1
+    }
+  },
+  {
+    "model": "courses.lesson",
+    "pk": 1001,
+    "fields": {
+      "module": 1001,
+      "title": "Интерфейс Roblox Studio",
+      "content": "Roblox Studio — бесплатная программа, в которой создают игры для Roblox.\n\nГлавные окна:\n• Viewport — 3D-сцена, где вы строите мир.\n• Explorer — дерево всех объектов игры (Workspace, Players, ServerScriptService и т.д.).\n• Properties — свойства выбранного объекта: размер, цвет, материал.\n• Toolbox — готовые модели и материалы.\n• Output — сообщения и ошибки из скриптов.\n\nЕсли окна не видно, откройте вкладку View и включите его.\n\nИнструменты на вкладке Home:\n• Select — выбрать объект\n• Move — двигать\n• Scale — менять размер\n• Rotate — вращать\n\nЧтобы проверить игру, нажмите Play (F5). Остановить — Stop (Shift+F5).\n\nЗадание: создайте новый проект Baseplate, откройте Explorer, Properties и Output, запустите игру и пробегитесь персонажем.",
+      "order": 1
+    }
+  },
+  {
+    "model": "courses.lesson",
+    "pk": 1002,
+    "fields": {
+      "module": 1001,
+      "title": "Детали (Parts) и их свойства",
+      "content": "Мир в Roblox строится из деталей — Part. Добавить деталь: Home → Part.\n\nВажные свойства (окно Properties):\n• Size — размер по осям X, Y, Z\n• Color и Material — цвет и материал (Wood, Neon, Grass…)\n• Transparency — прозрачность от 0 (видно) до 1 (невидимо)\n• Anchored — если true, деталь закреплена и не падает от физики\n• CanCollide — если false, сквозь деталь можно пройти\n\nЧастая ошибка новичков: забыть Anchored. Тогда при запуске платформы падают вниз.\n\nЗадание: создайте 3 детали разного цвета и материала. Сделайте одну прозрачной (Transparency = 0.5), а другую такой, чтобы сквозь неё можно было пройти (CanCollide = false). Все закрепите (Anchored = true).",
+      "order": 2
+    }
+  },
+  {
+    "model": "courses.lesson",
+    "pk": 1003,
+    "fields": {
+      "module": 1001,
+      "title": "Первый обби: полоса препятствий",
+      "content": "Обби (obby) — самый популярный жанр Roblox: игрок прыгает по платформам и доходит до финиша.\n\nПлан:\n1. Поставьте SpawnLocation — место, где появляется игрок.\n2. Постройте 6–10 платформ с промежутками для прыжка. Не забудьте Anchored = true.\n3. Сделайте платформы разного размера: чем дальше, тем сложнее.\n4. В конце поставьте финишную платформу ярким материалом Neon.\n5. Проверяйте каждый прыжок через Play (F5). Если не допрыгнуть, уменьшите промежуток.\n\nСовет: играйте в свою игру как игрок, а не как разработчик. Слишком сложный обби бросают на первой минуте.\n\nЗадание: постройте обби минимум из 8 платформ, которое можно пройти от старта до финиша.",
+      "order": 3
+    }
+  },
+  {
+    "model": "courses.quiz",
+    "pk": 1001,
+    "fields": {
+      "module": 1001,
+      "title": "Тест: Знакомство с Roblox Studio",
+      "pass_score": 70
+    }
+  },
+  {
+    "model": "courses.question",
+    "pk": 1001,
+    "fields": {
+      "quiz": 1001,
+      "text": "Какое окно показывает все объекты игры в виде дерева?",
+      "order": 1
+    }
+  },
+  {
+    "model": "courses.choice",
+    "pk": 1001,
+    "fields": {
+      "question": 1001,
+      "text": "Explorer",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "courses.choice",
+    "pk": 1002,
+    "fields": {
+      "question": 1001,
+      "text": "Properties",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "courses.choice",
+    "pk": 1003,
+    "fields": {
+      "question": 1001,
+      "text": "Toolbox",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "courses.question",
+    "pk": 1002,
+    "fields": {
+      "quiz": 1001,
+      "text": "Что делает свойство Anchored = true?",
+      "order": 2
+    }
+  },
+  {
+    "model": "courses.choice",
+    "pk": 1004,
+    "fields": {
+      "question": 1002,
+      "text": "Деталь закреплена и не падает от физики",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "courses.choice",
+    "pk": 1005,
+    "fields": {
+      "question": 1002,
+      "text": "Деталь становится прозрачной",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "courses.choice",
+    "pk": 1006,
+    "fields": {
+      "question": 1002,
+      "text": "Сквозь деталь можно пройти",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "courses.question",
+    "pk": 1003,
+    "fields": {
+      "quiz": 1001,
+      "text": "Как запустить игру для проверки в Roblox Studio?",
+      "order": 3
+    }
+  },
+  {
+    "model": "courses.choice",
+    "pk": 1007,
+    "fields": {
+      "question": 1003,
+      "text": "Кнопка Play (F5)",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "courses.choice",
+    "pk": 1008,
+    "fields": {
+      "question": 1003,
+      "text": "Сочетание Ctrl+S",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "courses.choice",
+    "pk": 1009,
+    "fields": {
+      "question": 1003,
+      "text": "Publish to Roblox",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "courses.coursemodule",
+    "pk": 1002,
+    "fields": {
+      "course": 1001,
+      "title": "Основы языка Luau",
+      "order": 2
+    }
+  },
+  {
+    "model": "courses.lesson",
+    "pk": 1004,
+    "fields": {
+      "module": 1002,
+      "title": "Переменные и вывод",
+      "content": "Игры в Roblox программируют на языке Luau.\n\nДобавьте скрипт: в Explorer нажмите + у ServerScriptService → Script.\n\nВывод в окно Output:\n\nprint(\"Привет, Roblox!\")\n\nПеременная — именованная ячейка для значения:\n\nlocal playerName = \"Алмаз\"\nlocal coins = 10\nprint(playerName .. \" имеет \" .. coins .. \" монет\")\n\n• local — объявляет переменную\n• .. — склеивает строки\n• -- это комментарий, его Luau не выполняет\n\nЗадание: создайте переменные с вашим именем, возрастом и любимой игрой и выведите одну фразу со всеми тремя.",
+      "order": 1
+    }
+  },
+  {
+    "model": "courses.lesson",
+    "pk": 1005,
+    "fields": {
+      "module": 1002,
+      "title": "Условия if",
+      "content": "Условие выполняет код, только если выражение истинно.\n\nlocal coins = 15\n\nif coins >= 10 then\n    print(\"Можно купить меч!\")\nelse\n    print(\"Не хватает монет\")\nend\n\nСравнения: == (равно), ~= (не равно), >, <, >=, <=.\nЛогика: and, or, not.\n\nОбратите внимание: блок закрывается словом end, а не фигурной скобкой.\n\nЗадание: создайте переменную health. Если она больше 50 — выведите «Всё хорошо», если от 1 до 50 — «Осторожно!», если 0 — «Игра окончена». Используйте elseif.",
+      "order": 2
+    }
+  },
+  {
+    "model": "courses.lesson",
+    "pk": 1006,
+    "fields": {
+      "module": 1002,
+      "title": "События: касание детали",
+      "content": "Событие — то, что происходит в игре: игрок коснулся детали, нажал кнопку, зашёл на сервер.\n\nСкрипт внутри детали (Part → + → Script). Лава, которая убивает при касании:\n\nlocal lava = script.Parent\n\nlava.Touched:Connect(function(hit)\n    local humanoid = hit.Parent:FindFirstChild(\"Humanoid\")\n    if humanoid then\n        humanoid.Health = 0\n    end\nend)\n\nРазбор:\n• script.Parent — деталь, в которой лежит скрипт\n• Touched — событие «кто-то коснулся»\n• :Connect(function(hit) … end) — функция, которая выполнится при касании\n• hit — часть тела, которая коснулась; hit.Parent — сам персонаж\n• FindFirstChild(\"Humanoid\") — проверяем, что это игрок, а не другая деталь\n\nЗадание: добавьте в свой обби 3 лавовые платформы красного цвета с этим скриптом.",
+      "order": 3
+    }
+  },
+  {
+    "model": "courses.quiz",
+    "pk": 1002,
+    "fields": {
+      "module": 1002,
+      "title": "Тест: Основы языка Luau",
+      "pass_score": 70
+    }
+  },
+  {
+    "model": "courses.question",
+    "pk": 1004,
+    "fields": {
+      "quiz": 1002,
+      "text": "Как объявить локальную переменную в Luau?",
+      "order": 1
+    }
+  },
+  {
+    "model": "courses.choice",
+    "pk": 1010,
+    "fields": {
+      "question": 1004,
+      "text": "local score = 0",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "courses.choice",
+    "pk": 1011,
+    "fields": {
+      "question": 1004,
+      "text": "int score = 0;",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "courses.choice",
+    "pk": 1012,
+    "fields": {
+      "question": 1004,
+      "text": "var score = 0",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "courses.question",
+    "pk": 1005,
+    "fields": {
+      "quiz": 1002,
+      "text": "Каким словом заканчивается блок if в Luau?",
+      "order": 2
+    }
+  },
+  {
+    "model": "courses.choice",
+    "pk": 1013,
+    "fields": {
+      "question": 1005,
+      "text": "end",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "courses.choice",
+    "pk": 1014,
+    "fields": {
+      "question": 1005,
+      "text": "}",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "courses.choice",
+    "pk": 1015,
+    "fields": {
+      "question": 1005,
+      "text": "endif",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "courses.question",
+    "pk": 1006,
+    "fields": {
+      "quiz": 1002,
+      "text": "Какое событие срабатывает, когда игрок касается детали?",
+      "order": 3
+    }
+  },
+  {
+    "model": "courses.choice",
+    "pk": 1016,
+    "fields": {
+      "question": 1006,
+      "text": "Touched",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "courses.choice",
+    "pk": 1017,
+    "fields": {
+      "question": 1006,
+      "text": "Clicked",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "courses.choice",
+    "pk": 1018,
+    "fields": {
+      "question": 1006,
+      "text": "Changed",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "courses.coursemodule",
+    "pk": 1003,
+    "fields": {
+      "course": 1001,
+      "title": "Своя игра",
+      "order": 3
+    }
+  },
+  {
+    "model": "courses.lesson",
+    "pk": 1007,
+    "fields": {
+      "module": 1003,
+      "title": "Исчезающая платформа",
+      "content": "Платформа исчезает через полсекунды после касания и возвращается через 3 секунды.\n\nlocal platform = script.Parent\nlocal isBusy = false\n\nplatform.Touched:Connect(function(hit)\n    if isBusy then return end\n    if hit.Parent:FindFirstChild(\"Humanoid\") then\n        isBusy = true\n        task.wait(0.5)\n        platform.Transparency = 1\n        platform.CanCollide = false\n        task.wait(3)\n        platform.Transparency = 0\n        platform.CanCollide = true\n        isBusy = false\n    end\nend)\n\n• task.wait(секунды) — пауза\n• isBusy защищает от повторного срабатывания: Touched вызывается много раз за одно касание\n\nЗадание: сделайте участок обби из 5 исчезающих платформ подряд.",
+      "order": 1
+    }
+  },
+  {
+    "model": "courses.lesson",
+    "pk": 1008,
+    "fields": {
+      "module": 1003,
+      "title": "Счётчик очков",
+      "content": "Покажем очки игрока в таблице справа вверху (leaderboard).\n\nScript в ServerScriptService:\n\ngame.Players.PlayerAdded:Connect(function(player)\n    local leaderstats = Instance.new(\"Folder\")\n    leaderstats.Name = \"leaderstats\"\n    leaderstats.Parent = player\n\n    local points = Instance.new(\"IntValue\")\n    points.Name = \"Points\"\n    points.Value = 0\n    points.Parent = leaderstats\nend)\n\nМонетка (Script внутри детали-монетки):\n\nlocal coin = script.Parent\n\ncoin.Touched:Connect(function(hit)\n    local player = game.Players:GetPlayerFromCharacter(hit.Parent)\n    if player then\n        player.leaderstats.Points.Value += 1\n        coin:Destroy()\n    end\nend)\n\nПапка обязательно должна называться leaderstats — так Roblox понимает, что её надо показать в таблице.\n\nЗадание: разложите по обби 10 монеток и проверьте, что очки растут.",
+      "order": 2
+    }
+  },
+  {
+    "model": "courses.lesson",
+    "pk": 1009,
+    "fields": {
+      "module": 1003,
+      "title": "Публикация игры",
+      "content": "Игра готова — пора показать её друзьям.\n\n1. File → Publish to Roblox (Alt+P).\n2. Придумайте название и описание, выберите жанр.\n3. Откройте Game Settings → Permissions и сделайте игру публичной (Public).\n4. Добавьте иконку и обложку: так игру чаще открывают.\n5. Скопируйте ссылку на игру и отправьте друзьям.\n\nПеред публикацией проверьте:\n• игру можно пройти от начала до конца;\n• в Output нет красных ошибок;\n• все платформы закреплены (Anchored).\n\nЗадание: опубликуйте свой обби и пришлите ссылку ментору.",
+      "order": 3
+    }
+  }
+]
